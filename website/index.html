@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUMIÈRE — Luxury Perfumes</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- CART OVERLAY -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <!-- CART SIDEBAR -->
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <button class="cart-close" id="cartClose" aria-label="Close cart">&#x2715;</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <button class="btn btn-gold btn-full">Checkout</button>
+    </div>
+    <div class="cart-empty" id="cartEmpty">
+      <span>🌸</span>
+      <p>Your cart is empty</p>
+    </div>
+  </aside>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">LUMIÈRE</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#collections">Collections</a></li>
+        <li><a href="#bestsellers">Best Sellers</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="nav-icon" id="searchBtn" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <button class="nav-icon cart-btn" id="cartBtn" aria-label="Open cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          <span class="cart-count" id="cartCount" style="display:none">0</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- SEARCH BAR -->
+  <div class="search-bar" id="searchBar">
+    <div class="search-inner">
+      <input type="text" id="searchInput" placeholder="Search for a scent…" />
+      <button id="searchClose" aria-label="Close search">&#x2715;</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">New Collection 2026</p>
+      <h1 class="hero-title">Wear Your<br /><em>Story</em></h1>
+      <p class="hero-subtitle">Handcrafted fragrances born from rare botanicals,<br />made for those who leave an impression.</p>
+      <div class="hero-actions">
+        <a href="#collections" class="btn btn-gold">Explore Collection</a>
+        <a href="#about" class="btn btn-ghost">Our Story</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- MARQUEE STRIP -->
+  <div class="marquee-strip">
+    <div class="marquee-inner">
+      <span>Free shipping on orders over $75</span>
+      <span class="sep">✦</span>
+      <span>Handcrafted in Grasse, France</span>
+      <span class="sep">✦</span>
+      <span>Natural ingredients only</span>
+      <span class="sep">✦</span>
+      <span>New collection now available</span>
+      <span class="sep">✦</span>
+      <span>Free shipping on orders over $75</span>
+      <span class="sep">✦</span>
+      <span>Handcrafted in Grasse, France</span>
+      <span class="sep">✦</span>
+      <span>Natural ingredients only</span>
+      <span class="sep">✦</span>
+      <span>New collection now available</span>
+      <span class="sep">✦</span>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <section class="categories" id="collections">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">Discover</p>
+        <h2>Shop by <em>Collection</em></h2>
+      </div>
+      <div class="category-grid">
+        <div class="category-card" data-filter="floral">
+          <div class="cat-img" style="background:linear-gradient(135deg,#f9e4e4,#e8c5c5)">
+            <span>🌹</span>
+          </div>
+          <h3>Floral</h3>
+          <p>Blooming rose, jasmine & peony</p>
+        </div>
+        <div class="category-card" data-filter="woody">
+          <div class="cat-img" style="background:linear-gradient(135deg,#e8dcc8,#c9b68a)">
+            <span>🌿</span>
+          </div>
+          <h3>Woody</h3>
+          <p>Cedar, sandalwood & vetiver</p>
+        </div>
+        <div class="category-card" data-filter="oriental">
+          <div class="cat-img" style="background:linear-gradient(135deg,#e8d5b7,#c9922a)">
+            <span>✨</span>
+          </div>
+          <h3>Oriental</h3>
+          <p>Amber, oud & warm spices</p>
+        </div>
+        <div class="category-card" data-filter="fresh">
+          <div class="cat-img" style="background:linear-gradient(135deg,#c8e8f0,#7ab8cc)">
+            <span>💧</span>
+          </div>
+          <h3>Fresh</h3>
+          <p>Citrus, aquatic & green notes</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products" id="bestsellers">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">Bestsellers</p>
+        <h2>Most <em>Loved</em> Scents</h2>
+      </div>
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-cat="all">All</button>
+        <button class="filter-tab" data-cat="floral">Floral</button>
+        <button class="filter-tab" data-cat="woody">Woody</button>
+        <button class="filter-tab" data-cat="oriental">Oriental</button>
+        <button class="filter-tab" data-cat="fresh">Fresh</button>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- PRODUCT MODAL -->
+  <div class="modal-overlay" id="modalOverlay"></div>
+  <div class="product-modal" id="productModal">
+    <button class="modal-close" id="modalClose" aria-label="Close">&#x2715;</button>
+    <div class="modal-content" id="modalContent"></div>
+  </div>
+
+  <!-- BANNER -->
+  <section class="banner">
+    <div class="banner-content">
+      <p class="eyebrow" style="color:#c9a96e">The Art of Fragrance</p>
+      <h2>Every bottle tells<br /><em>a story</em></h2>
+      <p>Inspired by the world's most exotic destinations, our master perfumers blend the finest ingredients to create scents that are uniquely yours.</p>
+      <a href="#bestsellers" class="btn btn-gold">Shop Now</a>
+    </div>
+    <div class="banner-visual">
+      <div class="bottle-showcase">
+        <div class="bottle b1"></div>
+        <div class="bottle b2"></div>
+        <div class="bottle b3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container about-grid">
+      <div class="about-visual">
+        <div class="about-img-wrap">
+          <div class="about-img-block"></div>
+          <div class="about-badge">
+            <span class="badge-num">25+</span>
+            <span class="badge-text">Years of<br/>Craftsmanship</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-text">
+        <p class="eyebrow">Our Story</p>
+        <h2>Born from Passion,<br /><em>Perfected by Time</em></h2>
+        <p>Founded in the heart of Grasse, France, LUMIÈRE began as a small atelier dedicated to preserving the ancient art of perfumery. Each fragrance is a labor of love, crafted in small batches using only the finest natural ingredients sourced from around the world.</p>
+        <p>We believe that a great perfume is more than a scent — it's an emotion, a memory, an identity. That's why every bottle we create is a masterpiece.</p>
+        <div class="stats-row">
+          <div class="stat">
+            <span class="stat-num">48</span>
+            <span class="stat-label">Unique Fragrances</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">32K</span>
+            <span class="stat-label">Happy Customers</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">100%</span>
+            <span class="stat-label">Natural Ingredients</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">Reviews</p>
+        <h2>What Our <em>Customers</em> Say</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"LUMIÈRE Midnight Rose has become my signature scent. Every time I wear it, people ask what perfume I'm using. Absolutely stunning."</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">S</div>
+            <div>
+              <strong>Sophie Laurent</strong>
+              <span>Paris, France</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"The quality is unmatched. I've tried countless luxury perfumes, and LUMIÈRE stands apart — the longevity and the depth of scent is extraordinary."</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">M</div>
+            <div>
+              <strong>Marcus Chen</strong>
+              <span>New York, USA</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Ordered the Golden Oud as a gift and my partner was absolutely blown away. The packaging alone is worth the price. Will definitely reorder."</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">A</div>
+            <div>
+              <strong>Aisha Rahman</strong>
+              <span>Dubai, UAE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <div class="container newsletter-inner">
+      <div>
+        <p class="eyebrow" style="color:#c9a96e">Stay Connected</p>
+        <h2>Join the <em>LUMIÈRE</em> World</h2>
+        <p>Be the first to know about new launches, exclusive offers, and fragrance stories.</p>
+      </div>
+      <form class="newsletter-form" id="newsletterForm">
+        <input type="email" placeholder="Your email address" required />
+        <button type="submit" class="btn btn-gold">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="contact">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">LUMIÈRE</div>
+        <p>The art of fine fragrance, handcrafted in Grasse, France since 2001.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" aria-label="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="#" aria-label="Pinterest">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.236 2.636 7.855 6.356 9.312-.088-.791-.167-2.005.035-2.868.181-.78 1.172-4.97 1.172-4.97s-.299-.598-.299-1.482c0-1.388.806-2.428 1.808-2.428.852 0 1.265.64 1.265 1.408 0 .858-.546 2.14-.828 3.33-.236.995.499 1.806 1.476 1.806 1.772 0 3.137-1.867 3.137-4.562 0-2.387-1.715-4.057-4.163-4.057-2.836 0-4.498 2.127-4.498 4.326 0 .856.33 1.775.741 2.276a.3.3 0 01.069.285c-.076.311-.244.995-.276 1.134-.044.181-.145.219-.335.132-1.249-.581-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.966-.527-2.292-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.29 1.931.446 2.962.446 5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#collections">Collections</a></li>
+          <li><a href="#bestsellers">Bestsellers</a></li>
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">Gift Sets</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Shipping & Returns</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 LUMIÈRE. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
