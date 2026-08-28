@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>SÈVE — Botanical Perfumery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --cream:#faf6f0;
+  --cream-2:#f2ebe0;
+  --cream-3:#e8ddd0;
+  --rose:#c47a72;
+  --rose-light:#d99e98;
+  --rose-dark:#9a5c55;
+  --blush:#f5e8e4;
+  --charcoal:#1c1917;
+  --charcoal-2:#2d2925;
+  --mid:#6b6460;
+  --light-mid:#a09890;
+  --white:#ffffff;
+  --r:6px;
+  --r2:16px;
+  --ease:cubic-bezier(.4,0,.2,1);
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--cream);color:var(--charcoal);overflow-x:hidden;line-height:1.6}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+ul{list-style:none}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.15}
+h1{font-size:clamp(2.8rem,7vw,6rem)}
+h2{font-size:clamp(1.8rem,3.5vw,3rem)}
+em{font-style:italic;color:var(--rose)}
+.container{max-width:1200px;margin:0 auto;padding:0 2rem}
+.tag{font-size:.65rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--rose)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 2rem;font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;border-radius:100px;transition:all .28s var(--ease);cursor:pointer}
+.btn-rose{background:var(--rose);color:#fff;border:1.5px solid var(--rose)}
+.btn-rose:hover{background:var(--rose-dark);border-color:var(--rose-dark);transform:translateY(-2px);box-shadow:0 8px 24px rgba(196,122,114,.3)}
+.btn-outline{background:transparent;color:var(--charcoal);border:1.5px solid var(--cream-3)}
+.btn-outline:hover{border-color:var(--rose);color:var(--rose);transform:translateY(-2px)}
+.btn-full{width:100%;justify-content:center}
+.cart-overlay{position:fixed;inset:0;background:rgba(28,25,23,.5);z-index:1500;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(4px)}
+.cart-overlay.open{opacity:1;pointer-events:all}
+.cart-sidebar{position:fixed;top:0;right:-440px;width:440px;height:100vh;background:var(--white);z-index:1600;display:flex;flex-direction:column;transition:right .4s var(--ease);box-shadow:-20px 0 60px rgba(0,0,0,.08)}
+.cart-sidebar.open{right:0}
+.cart-header{padding:1.5rem 2rem;border-bottom:1px solid var(--cream-3);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.cart-header h2{font-size:1.3rem;color:var(--charcoal)}
+.cart-close-btn{width:36px;height:36px;background:var(--cream-2);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--mid);font-size:.85rem;transition:all .2s}
+.cart-close-btn:hover{background:var(--rose);color:#fff}
+.cart-items-list{flex:1;overflow-y:auto;padding:1.5rem 2rem;display:flex;flex-direction:column;gap:1.2rem}
+.cart-item{display:grid;grid-template-columns:64px 1fr auto;gap:1rem;align-items:center}
+.cart-item-thumb{width:64px;height:64px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:1.8rem;background:var(--blush);flex-shrink:0}
+.cart-item-name{font-family:var(--serif);font-size:.95rem;color:var(--charcoal);margin-bottom:.2rem}
+.cart-item-price{font-size:.78rem;color:var(--rose)}
+.qty-row{display:flex;align-items:center;gap:.4rem}
+.qty-btn{width:26px;height:26px;background:var(--cream-2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--mid);transition:all .2s}
+.qty-btn:hover{background:var(--rose);color:#fff}
+.qty-num{font-size:.82rem;min-width:18px;text-align:center;color:var(--charcoal)}
+.cart-empty-msg{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;color:var(--light-mid);font-size:.85rem}
+.cart-empty-msg span{font-size:3rem}
+.cart-foot{padding:1.5rem 2rem;border-top:1px solid var(--cream-3);flex-shrink:0}
+.cart-total-row{display:flex;justify-content:space-between;font-size:.88rem;color:var(--mid);margin-bottom:1rem}
+#altCartTotal{color:var(--rose);font-family:var(--serif);font-size:1.1rem}
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.1rem 0;transition:all .3s var(--ease)}
+.navbar.scrolled{background:rgba(250,246,240,.96);backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--cream-3)}
+.nav-wrap{max-width:1200px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:var(--serif);font-size:1.5rem;letter-spacing:.15em;color:var(--charcoal);font-weight:700}
+.nav-logo span{color:var(--rose)}
+.nav-links{display:flex;gap:2.5rem}
+.nav-links a{font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);transition:color .2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;right:0;height:1.5px;background:var(--rose);transform:scaleX(0);transition:transform .3s}
+.nav-links a:hover{color:var(--rose)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-icons{display:flex;align-items:center;gap:.5rem}
+.nav-icon-btn{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--mid);transition:all .2s;position:relative}
+.nav-icon-btn:hover{background:var(--blush);color:var(--rose)}
+.badge{position:absolute;top:5px;right:5px;width:15px;height:15px;background:var(--rose);color:#fff;font-size:.55rem;font-weight:700;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:6px}
+.hamburger span{display:block;width:20px;height:1.5px;background:var(--mid);transition:all .3s}
+.search-bar{position:fixed;top:0;left:0;right:0;z-index:1100;background:var(--white);transform:translateY(-100%);transition:transform .35s var(--ease);border-bottom:1px solid var(--cream-3);box-shadow:0 8px 30px rgba(0,0,0,.06)}
+.search-bar.open{transform:translateY(0)}
+.search-wrap{max-width:680px;margin:0 auto;padding:1.4rem 2rem;display:flex;align-items:center;gap:1rem}
+.search-wrap input{flex:1;background:none;border:none;border-bottom:1.5px solid var(--cream-3);color:var(--charcoal);font-family:var(--serif);font-size:1.4rem;padding:.5rem 0;outline:none;transition:border-color .2s}
+.search-wrap input:focus{border-color:var(--rose)}
+.search-wrap input::placeholder{color:var(--light-mid)}
+#altSearchClose{color:var(--light-mid);font-size:1.1rem;transition:color .2s}
+#altSearchClose:hover{color:var(--rose)}
+.search-res{max-width:680px;margin:0 auto;padding:0 2rem 1.25rem;display:flex;flex-wrap:wrap;gap:.6rem}
+.s-chip{background:var(--cream-2);border:1px solid var(--cream-3);border-radius:100px;padding:.45rem 1rem;font-size:.75rem;color:var(--mid);cursor:pointer;transition:all .2s}
+.s-chip:hover{background:var(--blush);border-color:var(--rose);color:var(--rose)}
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding-top:5rem;overflow:hidden;position:relative}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 20%,rgba(196,122,114,.07) 0%,transparent 60%)}
+.hero-left{padding:4rem 3rem 4rem 2rem;max-width:600px}
+.hero-pretitle{display:flex;align-items:center;gap:.75rem;margin-bottom:1.75rem}
+.hero-pretitle::before{content:'';display:block;width:2rem;height:1px;background:var(--rose)}
+.hero-title{margin-bottom:1.5rem;color:var(--charcoal)}
+.hero-desc{font-size:1rem;color:var(--mid);line-height:1.85;margin-bottom:2.5rem;max-width:420px}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem}
+.hero-stats{display:flex;gap:2.5rem;padding-top:2rem;border-top:1px solid var(--cream-3)}
+.h-stat-num{font-family:var(--serif);font-size:1.8rem;color:var(--charcoal);line-height:1}
+.h-stat-lbl{font-size:.7rem;color:var(--light-mid);letter-spacing:.06em}
+.hero-right{height:100vh;position:relative;overflow:hidden}
+.hero-img-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:.75rem;height:100%;padding:5rem 2rem 2rem .75rem}
+.hi{border-radius:var(--r2);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:4rem;transition:transform .6s var(--ease)}
+.hi:hover{transform:scale(1.03)}
+.hi.a{background:linear-gradient(135deg,#f5e8e4,#e8ccc8);grid-row:1/3}
+.hi.b{background:linear-gradient(135deg,#e8f0e4,#c8d8c0)}
+.hi.c{background:linear-gradient(135deg,#e4ecf5,#c0ccdc)}
+.strip{background:var(--rose);padding:.75rem 0;overflow:hidden}
+.strip-inner{display:flex;gap:3rem;white-space:nowrap;animation:marquee 22s linear infinite;width:max-content}
+.strip-inner span{font-size:.65rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+.strip-inner .dot{color:rgba(255,255,255,.5)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.featured{padding:6rem 0;background:var(--white)}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:3.5rem}
+.sec-head-text .tag{margin-bottom:.5rem}
+.sec-head-text h2{color:var(--charcoal)}
+.view-all{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--rose);display:flex;align-items:center;gap:.4rem;transition:gap .2s}
+.view-all:hover{gap:.8rem}
+.view-all::after{content:'→'}
+.featured-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.pcard{background:var(--cream);border-radius:var(--r2);overflow:hidden;cursor:pointer;transition:all .3s var(--ease);border:1px solid transparent}
+.pcard:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(28,25,23,.08);border-color:var(--rose-light)}
+.pcard-img{height:240px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pcard-bg{position:absolute;inset:0;transition:transform .5s var(--ease)}
+.pcard:hover .pcard-bg{transform:scale(1.05)}
+.pcard-emoji{position:relative;z-index:1;font-size:3.5rem;transition:transform .4s}
+.pcard:hover .pcard-emoji{transform:translateY(-6px) scale(1.08)}
+.pcard-badge{position:absolute;top:12px;left:12px;background:var(--rose);color:#fff;font-size:.58rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:100px;z-index:2}
+.pcard-wish{position:absolute;top:10px;right:10px;width:30px;height:30px;background:rgba(255,255,255,.8);backdrop-filter:blur(8px);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--light-mid);border:1px solid var(--cream-3);z-index:2;transition:all .2s}
+.pcard-wish:hover,.pcard-wish.active{background:var(--rose);color:#fff;border-color:var(--rose)}
+.pcard-body{padding:1.1rem 1.25rem 1.4rem}
+.pcard-cat{font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--rose);margin-bottom:.3rem}
+.pcard-name{font-family:var(--serif);font-size:1.05rem;color:var(--charcoal);margin-bottom:.25rem}
+.pcard-notes{font-size:.72rem;color:var(--light-mid);margin-bottom:.9rem}
+.pcard-foot{display:flex;align-items:center;justify-content:space-between}
+.pcard-price{font-family:var(--serif);font-size:1.1rem;color:var(--charcoal)}
+.pcard-price s{font-size:.8rem;color:var(--light-mid);margin-left:.4rem}
+.add-btn{width:34px;height:34px;background:var(--rose);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:all .25s}
+.add-btn:hover{background:var(--rose-dark);transform:rotate(15deg) scale(1.1)}
+.modal-bg{position:fixed;inset:0;background:rgba(28,25,23,.7);z-index:2000;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(6px)}
+.modal-bg.open{opacity:1;pointer-events:all}
+.modal-box{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(.9);z-index:2001;background:var(--white);border-radius:var(--r2);width:min(720px,92vw);max-height:88vh;overflow-y:auto;opacity:0;pointer-events:none;transition:all .35s cubic-bezier(.34,1.56,.64,1)}
+.modal-box.open{opacity:1;pointer-events:all;transform:translate(-50%,-50%) scale(1)}
+.modal-x{position:absolute;top:1rem;right:1rem;width:34px;height:34px;background:var(--cream-2);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--mid);font-size:.85rem;z-index:1;transition:all .2s}
+.modal-x:hover{background:var(--rose);color:#fff}
+.modal-body{display:grid;grid-template-columns:1fr 1fr}
+.modal-img{height:400px;display:flex;align-items:center;justify-content:center;font-size:6rem;border-radius:var(--r2) 0 0 var(--r2)}
+.modal-det{padding:2.5rem 2rem;display:flex;flex-direction:column}
+.modal-det .pcard-cat{margin-bottom:.4rem}
+.modal-det h2{font-size:1.9rem;color:var(--charcoal);margin-bottom:.6rem}
+.modal-prc{font-family:var(--serif);font-size:1.5rem;color:var(--rose);margin-bottom:1rem}
+.modal-desc{font-size:.82rem;color:var(--mid);line-height:1.85;margin-bottom:1.25rem}
+.modal-lbl{font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--light-mid);margin-bottom:.5rem}
+.notes-row{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.note-tag{background:var(--blush);border-radius:100px;padding:3px 12px;font-size:.7rem;color:var(--rose-dark)}
+.sizes-row{display:flex;gap:.4rem;margin-bottom:1.75rem}
+.sz{padding:.35rem .9rem;border:1.5px solid var(--cream-3);border-radius:var(--r);font-size:.72rem;color:var(--mid);transition:all .2s}
+.sz.active,.sz:hover{border-color:var(--rose);color:var(--rose);background:var(--blush)}
+.modal-cta{margin-top:auto}
+.categories{padding:6rem 0;background:var(--cream)}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}
+.cat-card{background:var(--white);border-radius:var(--r2);overflow:hidden;cursor:pointer;transition:all .3s var(--ease);border:1px solid var(--cream-3)}
+.cat-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(28,25,23,.08);border-color:var(--rose-light)}
+.cat-img{height:160px;display:flex;align-items:center;justify-content:center;font-size:2.8rem;transition:transform .4s}
+.cat-card:hover .cat-img{transform:scale(1.06)}
+.cat-body{padding:1.1rem 1.25rem 1.4rem}
+.cat-body h3{font-size:1.1rem;color:var(--charcoal);margin-bottom:.25rem}
+.cat-body p{font-size:.72rem;color:var(--light-mid)}
+.editorial{padding:5rem 0;background:var(--blush)}
+.editorial-inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.ed-label{display:inline-block;background:var(--rose);color:#fff;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;padding:4px 14px;border-radius:100px;margin-bottom:1.25rem}
+.editorial-text h2{color:var(--charcoal);margin-bottom:1rem}
+.editorial-text p{font-size:.9rem;color:var(--mid);line-height:1.85;margin-bottom:2rem}
+.ed-visual{position:relative;height:420px}
+.ed-card{position:absolute;border-radius:var(--r2);background:var(--white);box-shadow:0 20px 60px rgba(28,25,23,.1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.75rem}
+.ed-card.big{width:220px;height:300px;top:0;left:50%;transform:translateX(-50%);font-size:5rem}
+.ed-card.sm1{width:130px;height:170px;bottom:10px;left:0;font-size:3rem}
+.ed-card.sm2{width:110px;height:140px;bottom:30px;right:0;font-size:2.5rem}
+.ed-card .ed-name{font-family:var(--serif);font-size:.85rem;color:var(--charcoal);text-align:center;padding:0 .5rem}
+.about{padding:6rem 0;background:var(--charcoal)}
+.about-inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-left .tag{color:var(--rose-light)}
+.about-left h2{color:var(--white);margin:.75rem 0 1.25rem}
+.about-left p{font-size:.88rem;color:rgba(255,255,255,.55);line-height:1.9;margin-bottom:1.25rem}
+.about-stats{display:flex;gap:2.5rem;margin-top:2.5rem;padding-top:2.5rem;border-top:1px solid rgba(255,255,255,.08)}
+.a-stat-num{font-family:var(--serif);font-size:2rem;color:var(--rose-light);line-height:1}
+.a-stat-lbl{font-size:.68rem;color:rgba(255,255,255,.4);letter-spacing:.08em;margin-top:.3rem}
+.about-right{position:relative}
+.about-img{aspect-ratio:4/5;border-radius:var(--r2);background:linear-gradient(135deg,#2d2118,#1c1510);border:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font-size:10rem;opacity:.3}
+.about-tag{position:absolute;bottom:-1.5rem;left:-1.5rem;background:var(--rose);color:#fff;padding:1.25rem 1.5rem;border-radius:var(--r2);box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.about-tag strong{display:block;font-family:var(--serif);font-size:2rem;line-height:1;margin-bottom:.25rem}
+.about-tag span{font-size:.65rem;letter-spacing:.06em;opacity:.85}
+.testimonials{padding:6rem 0;background:var(--cream-2)}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.test-card{background:var(--white);border-radius:var(--r2);padding:2rem;border:1px solid var(--cream-3);transition:all .3s var(--ease)}
+.test-card:hover{transform:translateY(-4px);border-color:var(--rose-light);box-shadow:0 16px 40px rgba(28,25,23,.07)}
+.test-stars{color:var(--rose);font-size:.8rem;letter-spacing:.08em;margin-bottom:.9rem}
+.test-card p{font-family:var(--serif);font-style:italic;font-size:1rem;color:var(--charcoal);line-height:1.7;margin-bottom:1.4rem}
+.test-rev{display:flex;align-items:center;gap:.9rem}
+.rev-av{width:40px;height:40px;background:var(--blush);color:var(--rose-dark);font-weight:700;font-size:.85rem;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.rev-name{font-size:.82rem;font-weight:500;color:var(--charcoal)}
+.rev-loc{font-size:.68rem;color:var(--light-mid)}
+.newsletter{padding:5rem 0;background:var(--rose)}
+.nl-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.nl-text .tag{color:rgba(255,255,255,.7)}
+.nl-text h2{color:var(--white);margin:.5rem 0 .75rem}
+.nl-text p{font-size:.88rem;color:rgba(255,255,255,.75);line-height:1.8}
+.nl-form{display:flex;gap:.75rem}
+.nl-form input{flex:1;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);border-radius:100px;padding:.85rem 1.5rem;color:#fff;font-family:var(--sans);font-size:.85rem;outline:none;transition:border-color .2s}
+.nl-form input:focus{border-color:rgba(255,255,255,.7)}
+.nl-form input::placeholder{color:rgba(255,255,255,.55)}
+.btn-white{background:#fff;color:var(--rose);border:1.5px solid #fff;border-radius:100px}
+.btn-white:hover{background:rgba(255,255,255,.9);transform:translateY(-2px)}
+.footer{background:var(--charcoal-2);padding:5rem 0 0}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:3rem;padding-bottom:4rem;border-bottom:1px solid rgba(255,255,255,.06)}
+.footer-logo{font-family:var(--serif);font-size:1.4rem;letter-spacing:.15em;color:var(--white);margin-bottom:.9rem;font-weight:700}
+.footer-logo span{color:var(--rose)}
+.footer-brand p{font-size:.8rem;color:rgba(255,255,255,.4);line-height:1.75;margin-bottom:1.4rem;max-width:230px}
+.socials{display:flex;gap:.6rem}
+.socials a{width:36px;height:36px;background:rgba(255,255,255,.06);border-radius:50%;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.4);transition:all .2s}
+.socials a:hover{background:var(--rose);color:#fff;transform:translateY(-3px)}
+.footer-col h4{font-family:var(--sans);font-size:.65rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:1.25rem}
+.footer-col ul{display:flex;flex-direction:column;gap:.65rem}
+.footer-col a{font-size:.78rem;color:rgba(255,255,255,.35);transition:color .2s}
+.footer-col a:hover{color:var(--rose-light)}
+.footer-bottom{padding:1.5rem 2rem;display:flex;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto}
+.footer-bottom p{font-size:.72rem;color:rgba(255,255,255,.25)}
+.footer-bottom-links{display:flex;gap:1.75rem}
+.footer-bottom-links a{font-size:.68rem;color:rgba(255,255,255,.25);transition:color .2s}
+.footer-bottom-links a:hover{color:var(--rose-light)}
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(100px);background:var(--charcoal);color:#fff;padding:.85rem 1.75rem;border-radius:100px;font-size:.78rem;z-index:3000;transition:transform .4s cubic-bezier(.34,1.56,.64,1);pointer-events:none;white-space:nowrap;box-shadow:0 8px 30px rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.08)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--cream)}
+::-webkit-scrollbar-thumb{background:var(--cream-3);border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:var(--rose-light)}
+@media(max-width:1024px){.hero{grid-template-columns:1fr;min-height:auto;padding-top:7rem}.hero-right{height:300px;order:-1}.hero-img-grid{padding:0;grid-template-rows:1fr}.hi.a{grid-row:auto}.featured-grid{grid-template-columns:repeat(2,1fr)}.cat-grid{grid-template-columns:repeat(2,1fr)}.editorial-inner,.about-inner,.nl-inner{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.ed-visual{height:280px}}
+@media(max-width:768px){.nav-links{display:none;position:fixed;inset:0;background:rgba(250,246,240,.98);flex-direction:column;align-items:center;justify-content:center;gap:2rem;z-index:999}.nav-links.open{display:flex}.nav-links a{font-size:1rem}.hamburger{display:flex}.test-grid{grid-template-columns:1fr}.about-stats{flex-wrap:wrap;gap:1.5rem}.hero-left{padding:2rem 1.5rem}.hero-stats{gap:1.5rem;flex-wrap:wrap}.cart-sidebar{width:100%;right:-100%}.modal-body{grid-template-columns:1fr}.modal-img{border-radius:var(--r2) var(--r2) 0 0;height:200px}.nl-form{flex-direction:column}.sec-head{flex-direction:column;align-items:flex-start;gap:1rem}.footer-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.featured-grid,.cat-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="cart-overlay" id="altCartOverlay"></div>
+<aside class="cart-sidebar" id="altCartSidebar">
+  <div class="cart-header"><h2>Your Bag</h2><button class="cart-close-btn" id="altCartClose">✕</button></div>
+  <div class="cart-items-list" id="altCartItems"></div>
+  <div class="cart-empty-msg" id="altCartEmpty"><span>🌸</span><p>Your bag is empty</p></div>
+  <div class="cart-foot" id="altCartFoot" style="display:none">
+    <div class="cart-total-row"><span>Total</span><span id="altCartTotal">$0.00</span></div>
+    <button class="btn btn-rose btn-full">Checkout</button>
+  </div>
+</aside>
+<nav class="navbar" id="altNavbar">
+  <div class="nav-wrap">
+    <a href="#" class="nav-logo">SÈ<span>VE</span></a>
+    <ul class="nav-links" id="altNavLinks">
+      <li><a href="#home">Home</a></li><li><a href="#shop">Shop</a></li><li><a href="#collections">Collections</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-icons">
+      <button class="nav-icon-btn" id="altSearchBtn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+      <button class="nav-icon-btn" id="altCartBtn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><span class="badge" id="altCartCount" style="display:none">0</span></button>
+      <button class="hamburger" id="altHamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="search-bar" id="altSearchBar">
+  <div class="search-wrap"><input type="text" id="altSearchInput" placeholder="Search a fragrance…"/><button id="altSearchClose">✕</button></div>
+  <div class="search-res" id="altSearchRes"></div>
+</div>
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-pretitle"><span class="tag">New Season — 2026</span></div>
+    <h1>Nature,<br/>Distilled<br/><em>Perfectly</em></h1>
+    <p class="hero-desc">Botanical fragrances inspired by the living world — from petal to bark, from sea to soil. Each scent is a small poem written in nature's own language.</p>
+    <div class="hero-btns"><a href="#shop" class="btn btn-rose">Shop Collection</a><a href="#about" class="btn btn-outline">Discover Our Story</a></div>
+    <div class="hero-stats">
+      <div><div class="h-stat-num">48</div><div class="h-stat-lbl">Fragrances</div></div>
+      <div><div class="h-stat-num">100%</div><div class="h-stat-lbl">Natural</div></div>
+      <div><div class="h-stat-num">32K</div><div class="h-stat-lbl">Customers</div></div>
+    </div>
+  </div>
+  <div class="hero-right"><div class="hero-img-grid"><div class="hi a">🌹</div><div class="hi b">🌿</div><div class="hi c">💧</div></div></div>
+</section>
+<div class="strip"><div class="strip-inner"><span>Free delivery over $75</span><span class="dot">◆</span><span>Grasse, France — since 2001</span><span class="dot">◆</span><span>100% natural botanicals</span><span class="dot">◆</span><span>New season now available</span><span class="dot">◆</span><span>Free delivery over $75</span><span class="dot">◆</span><span>Grasse, France — since 2001</span><span class="dot">◆</span><span>100% natural botanicals</span><span class="dot">◆</span><span>New season now available</span><span class="dot">◆</span></div></div>
+<section class="featured" id="shop">
+  <div class="container">
+    <div class="sec-head"><div class="sec-head-text"><p class="tag">Bestsellers</p><h2>Most <em>Loved</em></h2></div><a href="#" class="view-all">View all</a></div>
+    <div class="filter-tabs" style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2.5rem">
+      <button class="btn btn-rose" style="padding:.45rem 1.25rem;font-size:.65rem" data-cat="all">All</button>
+      <button class="btn btn-outline" style="padding:.45rem 1.25rem;font-size:.65rem" data-cat="floral">Floral</button>
+      <button class="btn btn-outline" style="padding:.45rem 1.25rem;font-size:.65rem" data-cat="woody">Woody</button>
+      <button class="btn btn-outline" style="padding:.45rem 1.25rem;font-size:.65rem" data-cat="oriental">Oriental</button>
+      <button class="btn btn-outline" style="padding:.45rem 1.25rem;font-size:.65rem" data-cat="fresh">Fresh</button>
+    </div>
+    <div class="featured-grid" id="altProductsGrid"></div>
+  </div>
+</section>
+<div class="modal-bg" id="altModalBg"></div>
+<div class="modal-box" id="altModal"><button class="modal-x" id="altModalClose">✕</button><div id="altModalContent"></div></div>
+<section class="categories" id="collections">
+  <div class="container">
+    <div class="sec-head reveal"><div class="sec-head-text"><p class="tag">Discover</p><h2>Shop by <em>Family</em></h2></div></div>
+    <div class="cat-grid">
+      <div class="cat-card reveal" data-filter="floral"><div class="cat-img" style="background:linear-gradient(135deg,#fde8e8,#f5cac3)">🌹</div><div class="cat-body"><h3>Floral</h3><p>Rose, jasmine &amp; peony</p></div></div>
+      <div class="cat-card reveal" data-filter="woody"><div class="cat-img" style="background:linear-gradient(135deg,#e8ede0,#c8d4b8)">🌿</div><div class="cat-body"><h3>Woody</h3><p>Cedar, vetiver &amp; sandalwood</p></div></div>
+      <div class="cat-card reveal" data-filter="oriental"><div class="cat-img" style="background:linear-gradient(135deg,#f0e8d8,#dcc89a)">✨</div><div class="cat-body"><h3>Oriental</h3><p>Oud, amber &amp; spice</p></div></div>
+      <div class="cat-card reveal" data-filter="fresh"><div class="cat-img" style="background:linear-gradient(135deg,#deedf5,#b8d4e4)">💧</div><div class="cat-body"><h3>Fresh</h3><p>Citrus, aquatic &amp; green</p></div></div>
+    </div>
+  </div>
+</section>
+<section class="editorial">
+  <div class="container editorial-inner">
+    <div class="editorial-text reveal"><span class="ed-label">The Art of Scent</span><h2>Every bottle,<br/><em>a small poem</em></h2><p>Our master perfumers spend months crafting each fragrance. Sourcing the finest botanicals from across the world, they compose scents that tell stories, evoke emotions and linger in memory.</p><a href="#shop" class="btn btn-rose">Explore the Collection</a></div>
+    <div class="ed-visual reveal"><div class="ed-card big"><span>🌹</span><span class="ed-name">Midnight Rose</span></div><div class="ed-card sm1"><span>🌿</span><span class="ed-name">Cedar &amp; Storm</span></div><div class="ed-card sm2"><span>💧</span><span class="ed-name">Aqua</span></div></div>
+  </div>
+</section>
+<section class="about" id="about">
+  <div class="container about-inner">
+    <div class="about-left reveal"><p class="tag">Our Story</p><h2>Born in the fields<br/>of <em>Grasse</em></h2><p>SÈVE was founded in 2001 by a third-generation perfumer with a simple belief: nature holds everything we need. Our atelier in Grasse, France, is where ancient craft meets modern vision.</p><p>We source only natural botanicals — never synthetic — and produce each fragrance in small, hand-numbered batches. Every bottle you hold is one of a kind.</p><div class="about-stats"><div><div class="a-stat-num">25+</div><div class="a-stat-lbl">Years of craft</div></div><div><div class="a-stat-num">48</div><div class="a-stat-lbl">Fragrances</div></div><div><div class="a-stat-num">0</div><div class="a-stat-lbl">Synthetic ingredients</div></div></div></div>
+    <div class="about-right reveal"><div class="about-img">🌸</div><div class="about-tag"><strong>25+</strong><span>Years of<br/>Craftsmanship</span></div></div>
+  </div>
+</section>
+<section class="testimonials">
+  <div class="container">
+    <div class="sec-head reveal"><div class="sec-head-text"><p class="tag">Reviews</p><h2>What people <em>say</em></h2></div></div>
+    <div class="test-grid">
+      <div class="test-card reveal"><div class="test-stars">★★★★★</div><p>"Midnight Rose has become my signature. I get compliments every single day. The longevity is unreal for a natural fragrance."</p><div class="test-rev"><div class="rev-av">S</div><div><div class="rev-name">Sophie Laurent</div><div class="rev-loc">Paris, France</div></div></div></div>
+      <div class="test-card reveal"><div class="test-stars">★★★★★</div><p>"SÈVE stands in a league of its own. The depth, the evolution on skin — it's unlike anything I've tried from any house at any price."</p><div class="test-rev"><div class="rev-av">M</div><div><div class="rev-name">Marcus Chen</div><div class="rev-loc">New York, USA</div></div></div></div>
+      <div class="test-card reveal"><div class="test-stars">★★★★★</div><p>"I ordered Golden Oud as a gift and now I can't stop buying for myself. The packaging is museum-worthy and the scent is pure magic."</p><div class="test-rev"><div class="rev-av">A</div><div><div class="rev-name">Aisha Rahman</div><div class="rev-loc">Dubai, UAE</div></div></div></div>
+    </div>
+  </div>
+</section>
+<section class="newsletter"><div class="container nl-inner"><div class="nl-text reveal"><p class="tag">Stay Connected</p><h2>Join the <em>SÈVE</em> world</h2><p>New launches, seasonal edits and exclusive offers — delivered to your inbox first.</p></div><form class="nl-form reveal" id="altNewsletterForm"><input type="email" placeholder="Your email address" required/><button type="submit" class="btn btn-white">Subscribe</button></form></div></section>
+<footer class="footer" id="contact">
+  <div class="container footer-grid">
+    <div class="footer-brand"><div class="footer-logo">SÈ<span>VE</span></div><p>Botanical perfumery handcrafted in Grasse, France. Natural ingredients only.</p><div class="socials"><a href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a><a href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a></div></div>
+    <div class="footer-col"><h4>Shop</h4><ul><li><a href="#shop">All Fragrances</a></li><li><a href="#collections">Collections</a></li><li><a href="#">New Arrivals</a></li><li><a href="#">Gift Sets</a></li></ul></div>
+    <div class="footer-col"><h4>Company</h4><ul><li><a href="#about">About</a></li><li><a href="#">Sustainability</a></li><li><a href="#">Press</a></li><li><a href="#">Careers</a></li></ul></div>
+    <div class="footer-col"><h4>Support</h4><ul><li><a href="#">FAQ</a></li><li><a href="#">Shipping &amp; Returns</a></li><li><a href="#">Track Order</a></li><li><a href="#">Contact</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 SÈVE Botanical Perfumery. All rights reserved.</p><div class="footer-bottom-links"><a href="#">Privacy</a><a href="#">Terms</a></div></div>
+</footer>
+<div class="toast" id="altToast"></div>
+<script>
+const products=[{id:1,name:"Midnight Rose",category:"floral",price:189,oldPrice:null,badge:"New",emoji:"🌹",notes:["Rose","Jasmine","Musk","Amber"],description:"An intoxicating evening floral, Midnight Rose opens with the lush petals of Bulgarian rose, blooming into a heart of jasmine and white peony.",bg:"linear-gradient(135deg,#fde8e8,#f0c8c0)",sizes:["30ml","50ml","100ml"],wishlist:false},{id:2,name:"Golden Oud",category:"oriental",price:245,oldPrice:290,badge:"Sale",emoji:"✨",notes:["Oud","Amber","Vanilla","Saffron"],description:"Inspired by the souks of the Middle East, Golden Oud is a rich and luxurious oriental fragrance. Rare agarwood smoke meets golden amber and sweet vanilla.",bg:"linear-gradient(135deg,#f5ead5,#e8c880)",sizes:["50ml","100ml"],wishlist:false},{id:3,name:"Cedar & Storm",category:"woody",price:155,oldPrice:null,badge:null,emoji:"🌿",notes:["Cedar","Vetiver","Bergamot","Grey Musk"],description:"Raw and refined. Cedar & Storm opens with crisp bergamot before transitioning to a strong cedar heart.",bg:"linear-gradient(135deg,#e8f0e0,#c8d8b8)",sizes:["30ml","50ml","100ml"],wishlist:false},{id:4,name:"Aqua Lumière",category:"fresh",price:135,oldPrice:null,badge:"Bestseller",emoji:"💧",notes:["Citrus","Sea Salt","White Tea","Driftwood"],description:"A breath of ocean air distilled into a bottle. Crisp citrus and sea salt above a base of pale driftwood and white tea.",bg:"linear-gradient(135deg,#deedf5,#b8d4e8)",sizes:["30ml","50ml","100ml"],wishlist:false},{id:5,name:"Peony Blanche",category:"floral",price:168,oldPrice:null,badge:null,emoji:"🌸",notes:["Peony","White Rose","Lily","Sandalwood"],description:"Delicate and feminine, Peony Blanche is a soft white floral. Layers of peony, white rose and lily over a warm sandalwood base.",bg:"linear-gradient(135deg,#fce8f0,#f0c8d8)",sizes:["30ml","50ml","100ml"],wishlist:false},{id:6,name:"Ambre Noir",category:"oriental",price:198,oldPrice:220,badge:"Sale",emoji:"🔮",notes:["Amber","Black Pepper","Patchouli","Labdanum"],description:"Dark, smoky and deeply sensual. Black pepper opens before a rich patchouli heart. Deep labdanum and amber base.",bg:"linear-gradient(135deg,#e8ddf5,#c8b0e0)",sizes:["50ml","100ml"],wishlist:false},{id:7,name:"Sandalwood Mist",category:"woody",price:175,oldPrice:null,badge:null,emoji:"🌙",notes:["Sandalwood","Cedarwood","Iris","Cashmere"],description:"Warm, creamy and utterly serene. Smooth Indian sandalwood and cedarwood, lifted by iris and soft cashmere.",bg:"linear-gradient(135deg,#f5edd8,#e0c898)",sizes:["30ml","50ml","100ml"],wishlist:false},{id:8,name:"Citrus Bloom",category:"fresh",price:120,oldPrice:null,badge:"New",emoji:"🍋",notes:["Lemon","Grapefruit","Neroli","Green Tea"],description:"Pure sunshine in a bottle. Italian lemon and pink grapefruit, softened by neroli. A refreshing green tea base.",bg:"linear-gradient(135deg,#f8f5d5,#e8e098)",sizes:["30ml","50ml","100ml"],wishlist:false}];
+let cart=[];
+const navbar=document.getElementById('altNavbar');
+window.addEventListener('scroll',()=>navbar.classList.toggle('scrolled',scrollY>60));
+document.getElementById('altHamburger').addEventListener('click',()=>document.getElementById('altNavLinks').classList.toggle('open'));
+document.getElementById('altNavLinks').querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>document.getElementById('altNavLinks').classList.remove('open')));
+const sb=document.getElementById('altSearchBar'),si=document.getElementById('altSearchInput'),sr=document.getElementById('altSearchRes');
+document.getElementById('altSearchBtn').addEventListener('click',()=>{sb.classList.add('open');si.focus()});
+document.getElementById('altSearchClose').addEventListener('click',()=>{sb.classList.remove('open');si.value='';sr.innerHTML=''});
+si.addEventListener('input',()=>{const q=si.value.toLowerCase().trim();sr.innerHTML='';if(!q)return;const m=products.filter(p=>p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q)||p.notes.some(n=>n.toLowerCase().includes(q)));m.forEach(p=>{const el=document.createElement('div');el.className='s-chip';el.textContent=`${p.emoji} ${p.name} — $${p.price}`;el.addEventListener('click',()=>{sb.classList.remove('open');si.value='';sr.innerHTML='';openModal(p)});sr.appendChild(el)});if(!m.length)sr.innerHTML='<div class="s-chip" style="opacity:.5;cursor:default">No results</div>';});
+function renderProducts(filter='all'){const grid=document.getElementById('altProductsGrid');const list=filter==='all'?products:products.filter(p=>p.category===filter);grid.innerHTML='';list.forEach((p,i)=>{const c=document.createElement('div');c.className='pcard reveal';c.style.transitionDelay=`${i*.07}s`;c.innerHTML=`<div class="pcard-img"><div class="pcard-bg" style="background:${p.bg}"></div>${p.badge?`<span class="pcard-badge">${p.badge}</span>`:''}<button class="pcard-wish ${p.wishlist?'active':''}" data-id="${p.id}">♥</button><span class="pcard-emoji">${p.emoji}</span></div><div class="pcard-body"><div class="pcard-cat">${p.category}</div><div class="pcard-name">${p.name}</div><div class="pcard-notes">${p.notes.slice(0,3).join(' · ')}</div><div class="pcard-foot"><div class="pcard-price">$${p.price}${p.oldPrice?`<s>$${p.oldPrice}</s>`:''}</div><button class="add-btn" data-id="${p.id}">+</button></div></div>`;c.addEventListener('click',e=>{if(e.target.closest('.add-btn')||e.target.closest('.pcard-wish'))return;openModal(p)});c.querySelector('.add-btn').addEventListener('click',e=>{e.stopPropagation();addToCart(p)});c.querySelector('.pcard-wish').addEventListener('click',e=>{e.stopPropagation();const b=e.currentTarget;p.wishlist=!p.wishlist;b.classList.toggle('active',p.wishlist);toast(p.wishlist?`${p.name} wishlisted`:`${p.name} removed`)});grid.appendChild(c)});observeReveal();}
+document.querySelectorAll('.filter-tabs .btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.filter-tabs .btn').forEach(b=>{b.classList.remove('btn-rose');b.classList.add('btn-outline')});btn.classList.add('btn-rose');btn.classList.remove('btn-outline');renderProducts(btn.dataset.cat)});});
+document.querySelectorAll('.cat-card').forEach(c=>{c.addEventListener('click',()=>{document.querySelector('#shop').scrollIntoView({behavior:'smooth'});setTimeout(()=>{const f=c.dataset.filter;document.querySelectorAll('.filter-tabs .btn').forEach(b=>{b.classList.remove('btn-rose');b.classList.add('btn-outline')});document.querySelector(`[data-cat="${f}"]`).classList.add('btn-rose');renderProducts(f)},450)})});
+const mbg=document.getElementById('altModalBg'),mbox=document.getElementById('altModal'),mc=document.getElementById('altModalContent');
+function openModal(p){let sel=p.sizes[1]||p.sizes[0];function draw(){mc.innerHTML=`<div class="modal-body"><div class="modal-img" style="background:${p.bg}"><span style="font-size:6rem">${p.emoji}</span></div><div class="modal-det"><div class="pcard-cat">${p.category}</div><h2>${p.name}</h2><div class="modal-prc">$${p.price}</div><p class="modal-desc">${p.description}</p><div class="modal-lbl">Fragrance Notes</div><div class="notes-row">${p.notes.map(n=>`<span class="note-tag">${n}</span>`).join('')}</div><div class="modal-lbl">Size</div><div class="sizes-row">${p.sizes.map(s=>`<button class="sz ${s===sel?'active':''}" data-s="${s}">${s}</button>`).join('')}</div><div class="modal-cta"><button class="btn btn-rose btn-full modal-add">Add to Bag — $${p.price}</button></div></div></div>`;mc.querySelectorAll('.sz').forEach(b=>b.addEventListener('click',()=>{sel=b.dataset.s;draw()}));mc.querySelector('.modal-add').addEventListener('click',()=>{addToCart(p,sel);closeModal()});}draw();mbg.classList.add('open');mbox.classList.add('open');document.body.style.overflow='hidden';}
+function closeModal(){mbg.classList.remove('open');mbox.classList.remove('open');document.body.style.overflow=''}
+document.getElementById('altModalClose').addEventListener('click',closeModal);mbg.addEventListener('click',closeModal);
+const co=document.getElementById('altCartOverlay'),cs=document.getElementById('altCartSidebar');
+document.getElementById('altCartBtn').addEventListener('click',()=>{co.classList.add('open');cs.classList.add('open');document.body.style.overflow='hidden'});
+document.getElementById('altCartClose').addEventListener('click',closeCart);co.addEventListener('click',closeCart);
+function closeCart(){co.classList.remove('open');cs.classList.remove('open');document.body.style.overflow=''}
+function addToCart(p,size='50ml'){const e=cart.find(i=>i.id===p.id&&i.size===size);e?e.qty++:cart.push({...p,size,qty:1});updateCart();toast(`${p.emoji} ${p.name} added`);co.classList.add('open');cs.classList.add('open');document.body.style.overflow='hidden';}
+function changeQty(id,size,d){const it=cart.find(i=>i.id===id&&i.size===size);if(!it)return;it.qty+=d;if(it.qty<=0)cart=cart.filter(i=>!(i.id===id&&i.size===size));updateCart();}
+function updateCart(){const tot=cart.reduce((s,i)=>s+i.price*i.qty,0);const cnt=cart.reduce((s,i)=>s+i.qty,0);const cc=document.getElementById('altCartCount');cc.textContent=cnt;cc.style.display=cnt>0?'flex':'none';document.getElementById('altCartTotal').textContent=`$${tot.toFixed(2)}`;document.getElementById('altCartEmpty').style.display=cart.length?'none':'flex';document.getElementById('altCartFoot').style.display=cart.length?'block':'none';const ci=document.getElementById('altCartItems');ci.innerHTML='';cart.forEach(it=>{const el=document.createElement('div');el.className='cart-item';el.innerHTML=`<div class="cart-item-thumb" style="background:${it.bg}">${it.emoji}</div><div><div class="cart-item-name">${it.name}</div><div class="cart-item-price">$${it.price} · ${it.size}</div></div><div class="qty-row"><button class="qty-btn" data-id="${it.id}" data-size="${it.size}" data-d="-1">−</button><span class="qty-num">${it.qty}</span><button class="qty-btn" data-id="${it.id}" data-size="${it.size}" data-d="1">+</button></div>`;ci.appendChild(el)});ci.querySelectorAll('.qty-btn').forEach(b=>b.addEventListener('click',()=>changeQty(parseInt(b.dataset.id),b.dataset.size,parseInt(b.dataset.d))));}
+document.getElementById('altNewsletterForm').addEventListener('submit',e=>{e.preventDefault();e.target.querySelector('input').value='';toast('✓ Welcome to SÈVE!')});
+const toastEl=document.getElementById('altToast');let tt;
+function toast(msg){clearTimeout(tt);toastEl.textContent=msg;toastEl.classList.add('show');tt=setTimeout(()=>toastEl.classList.remove('show'),3000)}
+function observeReveal(){const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));}
+function initReveal(){document.querySelectorAll('.test-card,.about-left,.about-right,.nl-text,.nl-form,.sec-head').forEach(el=>el.classList.add('reveal'));observeReveal();}
+renderProducts();initReveal();updateCart();
+</script>
+</body>
+</html>
